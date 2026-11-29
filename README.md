@@ -5,7 +5,7 @@
 # THE WORLD IN ONE DAY — Saturday 28 November 2026
 
 One front-page image summing up the world news of **Saturday 28 November 2026**:
-39 stories, 12 regions, 19 fields, 13 drawn scenes. Every story happened or was
+40 stories, 12 regions, 24 fields, 13 drawn scenes. Every story happened or was
 first reported on that day; neighbour-day news is listed in the DATE CHECK strip
 instead of being shown as the day's news.
 
@@ -21,7 +21,7 @@ instead of being shown as the day's news.
   Libertadores, South Africa's state funeral for Phumzile Mlambo-Ngcuka, and the
   Tiangong crew handover.
 - **A world map** with 13 numbered pins, a UTC timeline strip, a big-numbers strip,
-  and an ALSO list of 26 more stories, each with its source.
+  and an ALSO list of 27 more stories, each with its source.
 - **DATE CHECK:** Spain votes (Sun 29), Black Friday (Fri 27), the US bank failure
   (Fri 27), and other neighbour-day news deliberately left out.
 

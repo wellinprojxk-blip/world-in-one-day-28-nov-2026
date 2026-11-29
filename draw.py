@@ -86,7 +86,8 @@ def hline(draw, y, x0, x1, fill=LINE, width=1):
     draw.line([(x0, y), (x1, y)], fill=fill, width=width)
 
 # ---------- data (all verified 28 Nov 2026; see ni28-prep/STORIES-28NOV.md) ----------
-TOP_STRIP = "39 STORIES  \u00b7  12 REGIONS  \u00b7  19 FIELDS  \u00b7  13 DRAWN SCENES  \u00b7  ALL HAPPENED OR FIRST REPORTED ON SAT 28 NOV 2026"
+# FIELDS v2 (24, granular newspaper sections): ELECTION, DISASTER, CONFLICT, MIGRATION, POLITICS, CULTURE, LAW, FOOTBALL, AM. FOOTBALL, MEMORIAL, SPACE, PROTEST, CYBER, FINANCE, DIPLOMACY, HEALTH, ECONOMY, CRIME, RUGBY, SKATING, TENNIS, WEATHER, MOTORSPORT, CRICKET
+TOP_STRIP = "40 STORIES  \u00b7  12 REGIONS  \u00b7  24 FIELDS  \u00b7  13 DRAWN SCENES  \u00b7  ALL HAPPENED OR FIRST REPORTED ON SAT 28 NOV 2026"
 MASTHEAD = "Saturday 28 November 2026"
 SUBHEAD = "Taiwan and Victoria vote, a blast beside an Afghan school kills 10, Russia claims 1,246 drones downed"
 
@@ -102,7 +103,7 @@ UTC_STRIP = [
 BIG_NUMBERS = [
     ("10", "killed, 110 hurt in Kunar blast"),
     ("1,246", "drones Russia claims downed"),
-    ("12 yrs", "of Labor rule end in Victoria"),
+    ("61.99%", "Taiwan Yes to nuclear power"),
     ("M6.7", "Kamchatka quake, 13:15 UTC"),
     ("M5.0", "LA quake, strongest in 12 yrs"),
 ]
@@ -111,14 +112,14 @@ BIG_NUMBERS = [
 TILES = [
     (2, "CONFIRMED", "SCHOOL BLAST", "SOUTH ASIA", "Asadabad, Kunar",
      "Blast beside an Afghan school kills 10",
-     "10 dead, 110 hurt in depot blast",
+     "10 dead, 110 hurt; store blew up",
      "\u224805:00 UTC", "Al Jazeera \u00b7 UPI \u00b7 AFP", "blast", (226, 214, 196)),
     (3, "CLAIM", "DRONE CLAIM", "EUROPE", "Moscow",
      "Russia says it downed 1,246 Ukrainian drones",
-     "1,246 overnight, ministry says",
+     "1,246 overnight; 123 near Moscow",
      "\u224805:00 UTC", "Reuters \u00b7 Globe and Mail", "drones", (38, 52, 84)),
     (4, "CONFIRMED", "LABOR OUT", "OCEANIA", "Melbourne",
-     "Victoria's Coalition ends 12 years of Labor rule",
+     "Victoria votes Labor out",
      "Coalition \u226549/88; Wilson to be premier",
      "09:30 UTC concession", "ABC \u00b7 Guardian", "vote", (214, 226, 222)),
     (5, "CONFIRMED", "SEA RESCUES", "EUROPE", "Crete, Greece",
@@ -134,8 +135,8 @@ TILES = [
      "Rotation deal offered; no answer yet",
      "\u224818:00 UTC", "Times of Israel \u00b7 Haaretz", "talks", (222, 214, 190)),
     (8, "CONFIRMED", "M5.0 QUAKE", "NORTH AMERICA", "Los Angeles",
-     "M5.0 quake shakes Los Angeles; no injuries",
-     "M5.0 strongest there in 12 years, USGS",
+     "M5.0 quake shakes Los Angeles",
+     "Strongest in 12 yrs; no injuries",
      "17:30 UTC", "USGS \u00b7 NBC \u00b7 CBS LA", "quake", (206, 200, 190)),
     (9, "CONFIRMED", "100th PARADE", "NORTH AMERICA", "New York",
      "Macy's 100th parade marches, 2 days late",
@@ -155,11 +156,15 @@ TILES = [
      "\u224808:00 UTC", "SAnews \u00b7 Presidency", "funeral", (222, 216, 200)),
     (13, "OFFICIAL", "CREW HANDOVER", "SPACE", "Tiangong",
      "China's crews hand over at Tiangong",
-     "Going home: Pakistan's Zeeshan Ali. First foreign guest on Shenzhou-24",
+     "Going home: Pakistan's Zeeshan Ali. First foreigner on Tiangong; back on Shenzhou-23",
      "Sat", "CMSA via Xinhua", "space", (30, 42, 66)),
 ]
 
-# ALSO list 14..39: (headline, source) — one line each, all 28 Nov 2026
+# WHY IT MATTERS (red line on tiles 4 and 8)
+WHY = {4: "WHY IT MATTERS: 12 yrs of Labor rule ends.",
+       8: "WHY IT MATTERS: 40+ aftershocks followed."}
+
+# ALSO list 14..40: (headline, source) — one line each, all 28 Nov 2026
 ALSO = [
     ("Kamchatka Deep M6.7 quake, no damage", "USGS"),
     ("Taiwan nuclear referendum passes, Yes 61.99%", "Focus Taiwan"),
@@ -180,13 +185,14 @@ ALSO = [
     ("Cygnus XL rolls to pad for ISS cargo launch", "NASA"),
     ("Ohio State blanks Michigan 45-0", "AP"),
     ("Algeria holds local elections; turnout 34.52%", "APS"),
-    ("US Small Business Saturday shopping day", "SBA"),
+    ("All Blacks beat England 26-8 at Twickenham", "AP"),
     ("Mrauk-U air strikes kill 24+", "AP"),
-    ("Malinin wins NHK Trophy in Tokyo", "One Turn"),
-    ("Spain reach Davis Cup final, beat Britain 2-0", "Davis Cup"),
-    ("Japan births rise first time in 11 years", "One Turn"),
-    ("286,000 Canadians petition to expel envoy", "The Laurentian"),
-    ("Take That top UK album chart with Dreamers", "One Turn"),
+    ("Malinin wins NHK Trophy in Tokyo", "Reuters"),
+    ("Spain reach Davis Cup final, beat Britain 2-0", "AP"),
+    ("El Niño floods swamp Piura; 400 rescued", "AP"),
+    ("Russell takes Qatar GP pole, 1:21.695", "Reuters"),
+    ("India 116/6 after NZ 356 in Christchurch", "ICC"),
+    ("Honduras bus crash kills 9, hurts 28", "Reuters"),
 ]
 
 DATE_CHECK = ("DATE CHECK \u2014 Other days' news, left out: "
@@ -229,8 +235,8 @@ def region_counts():
         "RUS/UKR", "E. ASIA", "RUS/UKR", "EUROPE", "EUROPE", "N. AMERICA",
         "N. AMERICA", "EUROPE", "RUS/UKR", "N. AMERICA", "EUROPE", "E. ASIA",
         "S. ASIA", "EUROPE", "EUROPE", "LATIN AM.", "SPACE", "N. AMERICA",
-        "AFRICA", "N. AMERICA", "SE ASIA", "E. ASIA", "EUROPE", "E. ASIA",
-        "N. AMERICA", "EUROPE",
+        "AFRICA", "EUROPE", "SE ASIA", "E. ASIA", "EUROPE", "LATIN AM.",
+        "MID. EAST", "OCEANIA", "LATIN AM.",
     ]
     for r in also_regions:
         add(r)
@@ -316,7 +322,7 @@ def draw_hero(d, y, h):
     text(d, (tx, cy), "Chiang, KMT: 53.7%", font("sans_b", 12), fill=INK, anchor="la")
     text(d, (tx + 150, cy), "Shen 45.7%", font("sans_b", 12), fill=INK, anchor="la")
     cy += 17
-    text(d, (tx, cy), "Unofficial count. The DPP takes Taichung from the KMT.", F_HERO_B, fill=INK, anchor="la")
+    text(d, (tx, cy), "DPP takes Taichung; 33 jets, 8 warships near Taiwan.", F_HERO_B, fill=INK, anchor="la")
     cy += 15
     text(d, (tx, cy), "WHY IT MATTERS: first DPP gains in a decade.",
          font("sans_b", 10), fill=RED, anchor="la")
@@ -357,6 +363,8 @@ def draw_tile(d, t, x, y, w, h):
     for ln in wrap(d, body, F_TILE_B, w - 12)[:2]:
         text(d, (x + 6, cy), ln, F_TILE_B, fill=INK, anchor="la")
         cy += 12
+    if num in WHY:
+        text(d, (x + 6, cy), WHY[num], font("sans_b", 9), fill=RED, anchor="la")
     text(d, (x + 6, y + h - 6), f"{tm} \u00b7 {src}", F_TINY, fill=GREY, anchor="lb")
 
 def draw_tiles(d, y):
@@ -369,7 +377,7 @@ def draw_tiles(d, y):
 
 def draw_also(d, y):
     text(d, (MX, y), "ALSO ON SATURDAY 28 NOVEMBER", font("sans_b", 12), fill=RED, anchor="la")
-    text(d, (MX + 268, y), "26 more stories, each with its source", font("sans", 11), fill=GREY, anchor="la")
+    text(d, (MX + 268, y), "27 more stories, each with its source", font("sans", 11), fill=GREY, anchor="la")
     y += 14
     col_w = CW / 3
     for i, (head, src) in enumerate(ALSO):
