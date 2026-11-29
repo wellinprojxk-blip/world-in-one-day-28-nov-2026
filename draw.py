@@ -114,9 +114,9 @@ def art_kunar(d, x0, y0, x1, y1):
     d.polygon([(x0 + 150, y1), (x0 + 250, y0 + 36), (x0 + 320, y1)], fill=(130, 130, 125))
     d.rectangle([x0, y1 - 24, x1, y1], fill=(196, 164, 120))
     d.line([x0, y1 - 24, x1, y1 - 24], fill=(140, 110, 70), width=2)
-    sx, sy = x0 + 34, y1 - 72
+    sx, sy = x0 + 34, y1 - 64
     d.rectangle([sx, sy, sx + 112, sy + 48], fill=(244, 230, 200), outline=INK)
-    d.polygon([(sx - 8, sy), (sx + 56, sy - 24), (sx + 120, sy)], fill=RED)
+    d.polygon([(sx - 8, sy), (sx + 56, sy - 18), (sx + 120, sy)], fill=RED)
     for wx in (sx + 13, sx + 48, sx + 83):
         d.rectangle([wx, sy + 13, wx + 20, sy + 31], fill=(120, 180, 220), outline=INK)
         d.line([wx + 10, sy + 13, wx + 10, sy + 31], fill=INK, width=1)
@@ -407,16 +407,19 @@ HEROES = [
     dict(n=1, art=art_taiwan, band="DPP TAKES TAICHUNG",
          place="TAIPEI · TAIWAN LOCAL ELECTIONS", badge="CONFIRMED",
          body="Ruling party gains: DPP wins 10 of 22 top local posts, up from 5. KMT keeps Taipei.",
+         why="WHY IT MATTERS: First DPP gains in a decade.",
          meta="Chiang 53.7%, Shen 45.7% · turnout 72.1%",
          source="Focus Taiwan/CNA · AP · Reuters"),
     dict(n=2, art=art_kunar, band="10 PUPILS DEAD",
          place="KUNAR · AFGHANISTAN · DISASTER", badge="CONFIRMED",
          body="Blast by a school in Kunar: officials blame a mining explosives store. About 110 hurt.",
+         why="WHY IT MATTERS: Most victims were children.",
          meta="10 dead, 110 hurt · Asadabad",
          source="AP · Reuters"),
     dict(n=3, art=art_drones, band="1,246 DOWNED",
          place="MOSCOW · RUSSIA-UKRAINE · WAR", badge="CLAIM",
          body="Moscow claims it downed 1,246 drones overnight; Kyiv says 7 killed in Nizhyn.",
+         why="WHY IT MATTERS: Near-record count.",
          meta="123 near Moscow · near-record count",
          source="Reuters · Globe and Mail"),
 ]
@@ -469,7 +472,7 @@ ALSO = [
     (18, "Ukraine marks Holodomor Remembrance Day", "Kyiv Post"),
     (19, "EPA: no lead rise after Iowa blast", "Reuters"),
     (20, "German BSW backs AfD cooperation; 30 quit", "dpa"),
-    (21, "Chinese shoppers snub pricey down jackets", "Reuters"),
+    (21, "Chess title match level at 2-2 after 4 draws", "Guardian"),
     (22, "Alavés stun Real Madrid 2-1", "LiveScore"),
     (23, "Paderborn rout Schalke 8-1; Bayern held", "LiveScore"),
     (24, "S&P lifts South Africa to BB+", "BusinessDay"),
@@ -497,9 +500,9 @@ NUMBERS = [("10 OF 22", "DPP wins · local elections"),
            ("12 YEARS", "Labor rule in Victoria"),
            ("61.99%", "Taiwan Yes · nuclear power")]
 
-PILLS = [("N. AMERICA", 6, NAVY), ("LATIN AM.", 4, TEAL), ("EUROPE", 10, BLUE),
+PILLS = [("N. AMERICA", 6, NAVY), ("LATIN AM.", 4, TEAL), ("EUROPE", 11, BLUE),
          ("RUS/UKR", 3, RED), ("MID. EAST", 2, AMBER), ("AFRICA", 2, GREEN),
-         ("S. ASIA", 2, (120, 80, 160)), ("E. ASIA", 4, NAVY2),
+         ("S. ASIA", 2, (120, 80, 160)), ("E. ASIA", 3, NAVY2),
          ("SE ASIA", 2, TEAL), ("OCEANIA", 2, BLUE), ("S. ATLANTIC", 1, GRAY),
          ("SPACE", 2, (90, 90, 90))]
 
@@ -511,19 +514,20 @@ TIMELINE = [("05:00", "Kunar blast"), ("08:00", "Taiwan polls close"),
 # ---------------------------------------------------------------- tiles
 def hero_tile(d, x, y, w, h, t):
     d.rectangle([x, y, x + w, y + h], fill=PAPER2, outline=NAVY, width=1)
-    t["art"](d, x + 1, y + 1, x + w - 1, y + 96)
-    d.rectangle([x, y + 96, x + w, y + 122], fill=RED)
-    d.text((x + 8, y + 101), t["band"], font=F(SANSB, 15), fill=(255, 255, 255))
-    d.text((x + 2, y + 126), t["place"], font=F(SANSB, 10), fill=GRAY)
+    t["art"](d, x + 1, y + 1, x + w - 1, y + 88)
+    d.rectangle([x, y + 88, x + w, y + 114], fill=RED)
+    d.text((x + 8, y + 93), t["band"], font=F(SANSB, 15), fill=(255, 255, 255))
+    d.text((x + 2, y + 117), t["place"], font=F(SANSB, 10), fill=GRAY)
     bw = badge_w(d, t["badge"], fs=9)
-    badge(d, x + w - 2 - bw, y + 124, t["badge"], BADGE_FILL[t["badge"]], fs=9)
+    badge(d, x + w - 2 - bw, y + 115, t["badge"], BADGE_FILL[t["badge"]], fs=9)
     fb = F(SANS, 11)
     bl = wrap(d, t["body"], fb, w - 4)
-    d.text((x + 2, y + 140), bl[0], font=fb, fill=INK)
+    d.text((x + 2, y + 131), bl[0], font=fb, fill=INK)
     if len(bl) > 1:
-        d.text((x + 2, y + 153), bl[1], font=fb, fill=INK)
-    d.text((x + 2, y + 167), t["meta"], font=F(SANSB, 10), fill=NAVY2)
-    d.text((x + 2, y + 180), t["source"], font=F(SANS, 9), fill=GRAY)
+        d.text((x + 2, y + 144), bl[1], font=fb, fill=INK)
+    d.text((x + 2, y + 157), t["why"], font=F(SANSB, 10), fill=RED)
+    d.text((x + 2, y + 170), t["meta"], font=F(SANSB, 10), fill=NAVY2)
+    d.text((x + 2, y + 181), t["source"], font=F(SANS, 9), fill=GRAY)
 
 
 def grid_tile(d, x, y, w, h, t):
@@ -552,7 +556,7 @@ def render():
     d.text((16, 4), "THE WORLD IN ONE DAY", font=F(SANSB, 12), fill=(255, 255, 255))
     mid = "ALL HAPPENED OR FIRST REPORTED ON SAT 28 NOV 2026"
     d.text((512, 5), mid, font=F(SANSB, 10), fill=GOLD, anchor="mt")
-    d.text((1008, 5), "40 STORIES · 12 REGIONS · 24 FIELDS",
+    d.text((1008, 5), "40 STORIES · 12 REGIONS · 25 FIELDS",
            font=F(SANSB, 10), fill=GOLD, anchor="rt")
     y = 24
     # date
